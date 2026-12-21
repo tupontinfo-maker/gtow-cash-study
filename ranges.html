@@ -53,9 +53,9 @@ select{width:100%;font-size:14px;padding:9px 8px;border:1px solid var(--bd);bord
 <a class="back" href="index.html">← 勉強ノートに戻る</a>
 <header><div class="wrap">
 <h1>プリフロ表<small>8人・200bb・レーキ10%（上限2bb）・オープン4倍（SBは3倍）・GTO Wizardの解</small></h1>
+<div class="row" id="ppl"><button data-p="8">8人の卓</button><button data-p="7">7人の卓</button><button data-p="6">6人の卓</button></div>
 <div class="seg" id="seats"></div>
-<div class="row" id="ppl"><button data-p="8">8人</button><button data-p="7">7人</button><button data-p="6">6人</button></div>
-<div class="row" id="mode"><button data-m="hand">手で引く（打った後の確認）</button><button data-m="grid">表で見る</button></div>
+<div class="row" id="mode"><button data-m="hand">自分の手から調べる</button><button data-m="grid">場面の表を見る</button></div>
 </div></header>
 <main class="wrap" id="main"></main>
 <script>
@@ -66,17 +66,23 @@ const SEATS=Object.keys(DATA);
 const ST={'①':'オープン','②':'3ベット','③':'4ベット','④':'5ベット','⑤':'6ベット'};
 const COL={A:'var(--A)',R:'var(--R)',C:'var(--C)',F:'var(--F)'};
 const S={seat:localStorage.pf_seat||'CO',ppl:localStorage.pf_ppl||'7',mode:localStorage.pf_mode||'hand',hand:localStorage.pf_hand||'AKo',tid:{}};
-if(!SEATS.includes(S.seat))S.seat=SEATS[0];
+const MAP={'8':{},'7':{UTG1:'UTG'},'6':{LJ:'UTG'}};
+const nm=k=>MAP[S.ppl][k]||k;
+const rn=s=>s.replace(/UTG1|UTG|LJ|HJ|CO|BTN|SB|BB/g,k=>nm(k));
+const seatsFor=p=>SEATS.filter(k=>p=='8'||(p=='7'?k!='UTG':k!='UTG'&&k!='UTG1'));
+if(!seatsFor(S.ppl).includes(S.seat))S.seat=seatsFor(S.ppl)[0];
 function acts(t){const o={};(t.act.match(/(Allin|Raise|Call|Fold)(\s+[\d.]+)?\s+[\d.]+%/g)||[]).forEach(m=>{const k={Allin:'A',Raise:'R',Call:'C',Fold:'F'}[m.split(' ')[0]];const p=m.match(/([\d.]+)%/)[1];const sz=(m.match(/^(?:Allin|Raise)\s+([\d.]+)\s/)||[])[1];o[k]={p:+p,sz:sz}});return o;}
 function lab(t,k,a){const s=t.stage[0];if(k=='A')return 'オールイン';if(k=='C')return s=='①'?'リンプ':'コール';if(k=='F')return '降りる';return ST[s]+(a&&a.R&&a.R.sz?' '+a.R.sz+'bb':'');}
 function cellOf(t,h){let v=t.grid[h];const early=t.stage[0]=='①'||t.stage[0]=='②';if(v&&v[0]<1&&!early)v=null;if(!v&&early)v=[100,0,0,0,100];return v;}
 function list(){return DATA[S.seat].filter(t=>t.early<=+S.ppl);}
 function mixHTML(t,v,a){const ks=['A','R','C','F'];return ks.map((k,i)=>{const x=v[i+1];return x>=0.05?'<div style="width:'+x+'%;background:'+COL[k]+'">'+(x>=12?Math.round(x)+'%':'')+'</div>':''}).join('');}
 function mixText(t,v,a){const ks=['A','R','C','F'];return ks.map((k,i)=>v[i+1]>=0.05?lab(t,k,a)+' <b>'+(+v[i+1]).toFixed(1)+'%</b>':'').filter(Boolean).join('　');}
-function tags(t){let s='';if(t.early>6)s+='<span class="tag">'+(t.early==8?'8人の時だけ':'7〜8人の時だけ')+'</span>';if(t.extra)s+='<span class="tag x">少ない方の大きさ</span>';return s;}
+function tags(t){let s='';if(t.early>6&&S.ppl=='8')s+='<span class="tag">'+(t.early==8?'8人の時だけ':'7〜8人の時だけ')+'</span>';if(t.extra)s+='<span class="tag x">少ない方の大きさ</span>';return s;}
 function draw(){
   localStorage.pf_seat=S.seat;localStorage.pf_ppl=S.ppl;localStorage.pf_mode=S.mode;localStorage.pf_hand=S.hand;
-  document.querySelectorAll('#seats button').forEach(b=>b.classList.toggle('on',b.dataset.s==S.seat));
+  if(!seatsFor(S.ppl).includes(S.seat))S.seat=seatsFor(S.ppl)[0];
+  const sb=document.getElementById('seats');sb.innerHTML='';sb.style.gridTemplateColumns='repeat('+seatsFor(S.ppl).length+',1fr)';
+  seatsFor(S.ppl).forEach(s=>{const b=document.createElement('button');b.dataset.s=s;b.textContent=nm(s);b.classList.toggle('on',s==S.seat);b.onclick=()=>{S.seat=s;draw();};sb.appendChild(b);});
   document.querySelectorAll('#ppl button').forEach(b=>b.classList.toggle('on',b.dataset.p==S.ppl));
   document.querySelectorAll('#mode button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.mode));
   const m=document.getElementById('main');const L=list();
@@ -84,13 +90,13 @@ function draw(){
   if(S.mode=='hand')drawHand(m,L);else drawGrid(m,L);
 }
 function drawHand(m,L){
-  let hp='<div class="card"><div class="ttl">手を選ぶ（'+S.seat+'）</div><div class="note" style="margin:2px 0 8px">選んだ手が、'+S.seat+'のどの場面で何％か、全部並びます。</div><div class="hp">';
+  let hp='<div class="card"><div class="ttl">手を選ぶ（'+nm(S.seat)+'）</div><div class="note" style="margin:2px 0 8px">選んだ手が、'+nm(S.seat)+'のどの場面で何％か、全部並びます。</div><div class="hp">';
   for(let i=0;i<13;i++)for(let j=0;j<13;j++){const h=hn(i,j);hp+='<button data-h="'+h+'"'+(h==S.hand?' class="on"':'')+'>'+h+'</button>';}
   hp+='</div></div>';
-  let out='<div class="card" id="res"><div class="ttl" style="font-size:17px">'+S.hand+'　<span style="font-size:13px;font-weight:400;color:var(--fg2)">'+S.seat+'・'+S.ppl+'人の卓</span></div>';let last='';
+  let out='<div class="card" id="res"><div class="ttl" style="font-size:17px">'+S.hand+'　<span style="font-size:13px;font-weight:400;color:var(--fg2)">'+nm(S.seat)+'・'+S.ppl+'人の卓</span></div>';let last='';
   L.forEach(t=>{const a=acts(t);const v=cellOf(t,S.hand);
     if(t.stage!=last){out+='<div class="st">'+t.stage+'</div>';last=t.stage;}
-    out+='<div class="li'+(v?'':' no')+'"><div class="t">'+t.title+tags(t)+'</div>';
+    out+='<div class="li'+(v?'':' no')+'"><div class="t">'+rn(t.title)+tags(t)+'</div>';
     if(v){out+='<div class="bar">'+mixHTML(t,v,a)+'</div><div class="n">'+mixText(t,v,a)+(v[0]<100?'　<span style="color:var(--fg2)">（来る割合 '+v[0]+'%）</span>':'')+'</div>';}
     else out+='<div class="n">この場面には来ない（前の段階で降りている）</div>';
     out+='</div>';});
@@ -102,7 +108,7 @@ function drawGrid(m,L){
   let id=S.tid[S.seat+S.ppl];if(!L.find(t=>t.id==id))id=L[0].id;S.tid[S.seat+S.ppl]=id;
   const t=L.find(x=>x.id==id),a=acts(t);
   let sel='<select id="sc">';let last='';
-  L.forEach(x=>{if(x.stage!=last){if(last)sel+='</optgroup>';sel+='<optgroup label="'+x.stage+'">';last=x.stage;}sel+='<option value="'+x.id+'"'+(x.id==id?' selected':'')+'>'+x.title+(x.extra?'（少ない方）':'')+'</option>';});
+  L.forEach(x=>{if(x.stage!=last){if(last)sel+='</optgroup>';sel+='<optgroup label="'+x.stage+'">';last=x.stage;}sel+='<option value="'+x.id+'"'+(x.id==id?' selected':'')+'>'+rn(x.title)+(x.extra?'（少ない方）':'')+'</option>';});
   sel+='</optgroup></select>';
   const ks=['A','R','C','F'];
   let sum='<div class="sum">'+ks.map(k=>a[k]&&a[k].p>0?'<div style="width:'+a[k].p+'%;background:'+COL[k]+'">'+(a[k].p>=10?lab(t,k,a)+' '+a[k].p+'%':'')+'</div>':'').join('')+'</div>';
@@ -112,12 +118,11 @@ function drawGrid(m,L){
     if(!v){g+='<div class="c off" data-h="'+h+'"><span>'+h+'</span></div>';continue;}
     g+='<div class="c" data-h="'+h+'">'+ks.map((k,q)=>v[q+1]>=0.05?'<b style="width:'+v[q+1]+'%;background:'+COL[k]+'"></b>':'').join('')+'<span>'+h+'</span></div>';}
   g+='</div>';
-  m.innerHTML=sel+'<div class="card"><div class="ttl">'+t.title+tags(t)+'</div>'+sum+lg+g+'<div class="d" id="det">マスを押すと、その手の％が出ます</div></div><div class="note">灰色＝この場面に来ない手（来る割合1%未満を含む）。マスの色の幅＝その動きの割合。</div>';
+  m.innerHTML=sel+'<div class="card"><div class="ttl">'+rn(t.title)+tags(t)+'</div>'+sum+lg+g+'<div class="d" id="det">マスを押すと、その手の％が出ます</div></div><div class="note">灰色＝この場面に来ない手（来る割合1%未満を含む）。マスの色の幅＝その動きの割合。</div>';
   document.getElementById('sc').onchange=e=>{S.tid[S.seat+S.ppl]=e.target.value;draw();};
   m.querySelectorAll('.c').forEach(c=>c.onclick=()=>{m.querySelectorAll('.c.sel').forEach(x=>x.classList.remove('sel'));c.classList.add('sel');const h=c.dataset.h,v=cellOf(t,h);
     document.getElementById('det').innerHTML='<span class="h">'+h+'</span>'+(v?mixText(t,v,a)+(v[0]<100?'　（来る割合 '+v[0]+'%）':''):'この場面には来ない');});
 }
-const sb=document.getElementById('seats');SEATS.forEach(s=>{const b=document.createElement('button');b.dataset.s=s;b.textContent=s;b.onclick=()=>{S.seat=s;draw();};sb.appendChild(b);});
 document.querySelectorAll('#ppl button').forEach(b=>b.onclick=()=>{S.ppl=b.dataset.p;draw();});
 document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;draw();});
 draw();
