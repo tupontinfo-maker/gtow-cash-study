@@ -1,0 +1,1285 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>オーバーペアの降りどころ（ペアボード）｜ポーカー勉強ノート</title><style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#1f2430;--mut:#6b7280;--line:#e5e7eb;--accent:#2f7d4f;--accent2:#1f5f3b;--side:#11161f;--red:#b23b2e}
+*{box-sizing:border-box}body{margin:0;font-family:"Segoe UI","Hiragino Kaku Gothic ProN","Meiryo",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;font-size:16px}
+.top{background:var(--side);color:#fff;padding:16px 18px}.top a{color:#9fd3b3;text-decoration:none;font-size:13px}.top h1{margin:6px 0 2px;font-size:20px}.top p{margin:0;color:#8b95a5;font-size:12.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px 14px 70px}
+.note{background:#eef6f0;border-left:5px solid var(--accent);border-radius:0 8px 8px 0;padding:10px 14px;margin:14px 0;font-size:14px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:18px}
+section h2{margin:0 0 6px;font-size:18px;color:var(--accent2);border-left:5px solid var(--accent);padding-left:10px}
+.lead{color:var(--mut);font-size:13px;margin:0 0 10px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}th{background:#f1f3f5}
+td.num{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:#fcfcfd}summary{cursor:pointer;padding:10px 12px;font-weight:700}
+.row{border-top:1px solid var(--line);padding:10px 12px}.row .sit{font-size:14px}.row .meta{font-size:13px;color:var(--mut);margin:4px 0}
+.hot{background:#fff4f2}.badge{display:inline-block;border-radius:12px;padding:1px 8px;font-size:12px;font-weight:700;margin-right:6px}
+.b-red{background:#fde2de;color:var(--red)}.b-grn{background:#e3f3e8;color:var(--accent2)}
+.hand{font-size:13.5px;margin:2px 0}.hand b{display:inline-block;width:30px}
+.fold{color:var(--red);font-weight:700}.ev{color:var(--mut);font-size:12px}.mut{color:var(--mut)}
+ul{padding-left:1.2em}li{margin:.3em 0}
+@media(max-width:560px){body{font-size:15px}.wrap{padding:12px 10px 60px}th,td{padding:5px 6px}}
+</style></head><body>
+<div class="top"><a href="index.html">← ポーカー勉強ノートへ戻る</a><h1>🛑 オーバーペアの降りどころ（ペアボード・3bet/4betポット）</h1>
+<p>AA・KK・QQで、ボードより上のペアを持っている時、フロップ〜ターンで「どこまでがGTOで、どこから降りるか」</p></div><div class="wrap">
+<div class="note"><b>前提</b>：GTO Wizard（8人・200bb・レーキ10%上限2bb・4倍オープン）の解を1場面ずつ取り出して集計。自分は必ずプリフロップで最後に攻めた側。リバーは扱わない。<br>
+<b>数字の見方</b>：「トリップス以上」＝相手がその動きをする手のうち、トリップス・フルハウス・ストレート・フラッシュなど自分のオーバーペアに勝っている手の割合（自分の手によるカードの重なりも計算済み）。「降りる境目」＝残りのスタックを全部入れる場合に、相手のトリップス以上がこれを超えると降りた方が得になる割合。EVはbb（フォールド＝0）。</div>
+<div class="note">いまは<b>3betポット</b>まで掲載。4betポット（自分IP・自分OOP）は集計中で、そろい次第ここに足します。</div>
+<section><h2>結論（GTOの答え）</h2><ul>
+<li><b>フロップでAA〜QQを降りる場面はGTOにはほぼない。</b>フロップで相手がレイズ・ドンク・ベットしてきた場面 24 個のうち、AA〜QQがフォールドを5%以上混ぜたのは 0 件。相手のその動きに含まれるトリップス以上は平均 3%。</li>
+<li><b>GTOが降り始めるのは「ターンの大きいレイズ・オールイン」。</b>フォールドを5%以上混ぜた 14 件のうち 14 件がターン。その時、相手のその動きの中身は「トリップス以上＋自分より上のペア（オーバーカードが落ちてトップペアになった手など）」が 58〜83%。</li>
+<li><b>境目は「相手のトリップス以上が6〜7割」。</b>残りを全部入れる場合、相手のその動きの中身がトリップス以上で6〜7割を超えると降りが得。GTOの相手はそこまで偏らないので降りない。ライブで全部取られるのは、相手がこの動きをトリップスばかりで打ち、ブラフをほぼ混ぜないためと考えられる（相手ごとの実際の偏りはこのページでは測れない）。</li>
+<li><b>使い方</b>：その相手がその動きをトリップス以上だけで打つ人なら降りる。ブラフやセミブラフ（フラッシュドロー・ストレートドロー・下のペア）も混ぜる人ならGTOどおり入れる。オーバーカード（A・K）が落ちたターンの大きいレイズは、QQ・KKには上のペアも加わるので特に注意。迷ったら下の表の「降りる境目」と比べる。</li></ul></section>
+<section><h2>3betポット・自分IP</h2><p class="lead">CO 4bb オープン → BTN(自分) 13bb 3bet → CO コール</p>
+<h3 style="font-size:15px;margin:8px 0 4px">① フロップの時点で相手がトリップス以上を持っている割合</h3><div class="scroll"><table><tr><th>ボード</th><th>自分AA</th><th>自分KK</th><th>自分QQ</th></tr>
+<tr><td>5♠5♦2♣</td><td class="num">6%</td><td class="num">7%</td><td class="num">7%</td></tr>
+<tr><td>7♠7♦2♣</td><td class="num">1%</td><td class="num">1%</td><td class="num">1%</td></tr>
+<tr><td>7♠7♦2♠（2トーン）</td><td class="num">1%</td><td class="num">1%</td><td class="num">1%</td></tr>
+<tr><td>7♠7♦6♣</td><td class="num">4%</td><td class="num">3%</td><td class="num">3%</td></tr>
+<tr><td>9♠9♦4♣</td><td class="num">3%</td><td class="num">3%</td><td class="num">3%</td></tr>
+<tr><td>9♠9♦8♣</td><td class="num">6%</td><td class="num">6%</td><td class="num">6%</td></tr>
+<tr><td>Q♠Q♦4♣</td><td class="num">8%</td><td class="num">9%</td><td class="num">—</td></tr>
+<tr><td>K♠K♦5♣</td><td class="num">8%</td><td class="num">—</td><td class="num">—</td></tr>
+</table></div><p class="lead">自分の持っているカードで相手の組み合わせが減る分（ブロッカー）を計算済み。AAとKKで数字が違うのはそのため。</p>
+<h3 style="font-size:15px;margin:12px 0 4px">② 相手が攻めてきた場面ごと（ボード別）</h3>
+<details><summary>5♠5♦2♣　<span class="mut">5場面・<span class="fold">降りる場面 1</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン9♥（関係ないカード）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 70%・中身のトリップス以上 <b>16%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 63.6 94%</span>・<span>コール 6%</span> <span class="ev">EV +92.3</span></div>
+<div class="hand"><b>KK</b><span>レイズ 63.6 76%</span>・<span>コール 24%</span> <span class="ev">EV +88.8</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 63.6 99%</span>・<span>コール 1%</span> <span class="ev">EV +84.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン9♥（関係ないカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>13%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>コール 80%</span>・<span>レイズ 48.4 20%</span> <span class="ev">EV +34.1</span></div>
+<div class="hand"><b>KK</b><span>コール 75%</span>・<span>レイズ 48.4 25%</span> <span class="ev">EV +33.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 65%</span>・<span>レイズ 48.4 35%</span> <span class="ev">EV +32.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン4♥（つながるカード）</b>：相手チェック→自分ベット48.5→相手オールイン167.1</div>
+<div class="meta">相手がこの動きをする頻度 4%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +261.0</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +246.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +171.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン4♥（つながるカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>6%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 77%</span>・<span>コール 23%</span> <span class="ev">EV +52.0</span></div>
+<div class="hand"><b>KK</b><span>レイズ 48.4 56%</span>・<span>コール 44%</span> <span class="ev">EV +48.7</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 48.4 54%</span>・<span>コール 46%</span> <span class="ev">EV +46.8</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンK♥（オーバーカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 8%・中身のトリップス以上 <b>40%</b>・上のペア 36%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>コール 92%</span>・<span>オールイン 167.1 8%</span> <span class="ev">EV +106.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +256.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 70%</span>・<span>オールイン 167.1 21%</span>・<span class="fold">フォールド 10%</span> <span class="ev">EV +0.5</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 84%</span>・<span>チェック 16%</span> <span class="ev">EV +49.2</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 90%</span>・<span>チェック 10%</span> <span class="ev">EV +45.5</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 92%</span>・<span>チェック 8%</span> <span class="ev">EV +42.8</span></div>
+</div>
+</details>
+<details><summary>7♠7♦2♣　<span class="mut">7場面・<span class="fold">降りる場面 1</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3</div>
+<div class="meta">相手がこの動きをする頻度 17%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 77 60%</span>・<span>コール 40%</span> <span class="ev">EV +162.5</span></div>
+<div class="hand"><b>KK</b><span>レイズ 77 92%</span>・<span>コール 8%</span> <span class="ev">EV +157.4</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 77 76%</span>・<span>コール 24%</span> <span class="ev">EV +152.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分レイズ77→相手オールイン187</div>
+<div class="meta">相手がこの動きをする頻度 46%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>74%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +257.5</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +253.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +248.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターンJ♥（関係ないカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 8%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>66%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span>・<span>オールイン 139.7 1%</span> <span class="ev">EV +196.4</span></div>
+<div class="hand"><b>KK</b><span>コール 81%</span>・<span>オールイン 139.7 19%</span> <span class="ev">EV +188.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 139.7 52%</span>・<span>コール 48%</span> <span class="ev">EV +147.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターンJ♥（関係ないカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>8%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 60%</span>・<span>コール 40%</span> <span class="ev">EV +46.6</span></div>
+<div class="hand"><b>KK</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターン6♥（つながるカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 87%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>68%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +226.5</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +221.2</span></div>
+<div class="hand"><b>QQ</b><span>コール 61%</span>・<span>オールイン 139.7 39%</span> <span class="ev">EV +215.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン6♥（つながるカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>4%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 66%</span>・<span>コール 34%</span> <span class="ev">EV +64.4</span></div>
+<div class="hand"><b>KK</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンK♥（オーバーカード）</b>：相手チェック→自分ベット48.5→相手オールイン167.1</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>1%</b>・上のペア 81%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +251.5</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +280.4</span></div>
+<div class="hand"><b>QQ</b><span class="fold">フォールド 100%</span> <span class="ev">EV -0.1</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 84%</span>・<span>チェック 16%</span> <span class="ev">EV +70.4</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 100%</span> <span class="ev">EV +66.5</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 100%</span> <span class="ev">EV +63.0</span></div>
+</div>
+</details>
+<details><summary>7♠7♦2♠（2トーン）　<span class="mut">9場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3</div>
+<div class="meta">相手がこの動きをする頻度 8%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 187 57%</span>・<span>コール 43%</span> <span class="ev">EV +148.4</span></div>
+<div class="hand"><b>KK</b><span>オールイン 187 100%</span> <span class="ev">EV +135.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 187 68%</span>・<span>コール 32%</span> <span class="ev">EV +133.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンJ♥（関係ないカード）</b>：相手チェック→自分ベット48.5→相手オールイン167.1</div>
+<div class="meta">相手がこの動きをする頻度 7%・中身のトリップス以上 <b>1%</b>・上のペア 0%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +217.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +211.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +171.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターンJ♥（関係ないカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>37%</b>・上のペア 0%・降りる境目 <b>66%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span>・<span>オールイン 139.7 1%</span> <span class="ev">EV +71.5</span></div>
+<div class="hand"><b>KK</b><span>オールイン 139.7 100%</span> <span class="ev">EV +90.3</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 139.7 61%</span>・<span>コール 39%</span> <span class="ev">EV +57.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターンJ♥（関係ないカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>8%</b>・上のペア 0%・降りる境目 <b>53%</b></div>
+<div class="hand"><b>AA</b><span>コール 53%</span>・<span>レイズ 48.4 47%</span> <span class="ev">EV +41.9</span></div>
+<div class="hand"><b>KK</b><span>レイズ 48.4 100%</span> <span class="ev">EV +42.1</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 48.4 99%</span> <span class="ev">EV +40.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン9♠（フラッシュ完成）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 18%・中身のトリップス以上 <b>16%</b>・上のペア 0%・降りる境目 <b>67%</b></div>
+<div class="hand"><b>AA</b><span>コール 68%</span>・<span>レイズ 63.6 32%</span> <span class="ev">EV +46.9</span></div>
+<div class="hand"><b>KK</b><span>コール 92%</span>・<span>レイズ 63.6 8%</span> <span class="ev">EV +41.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 66%</span>・<span>レイズ 63.6 34%</span> <span class="ev">EV +40.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン9♠（フラッシュ完成）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 11%・中身のトリップス以上 <b>25%</b>・上のペア 0%・降りる境目 <b>82%</b></div>
+<div class="hand"><b>AA</b><span>コール 69%</span>・<span>オールイン 167.1 30%</span> <span class="ev">EV +29.6</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +23.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 167.1 73%</span>・<span>コール 27%</span> <span class="ev">EV +27.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターン9♠（フラッシュ完成）</b>：相手オールイン139.7</div>
+<div class="meta">相手がこの動きをする頻度 26%・中身のトリップス以上 <b>13%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +235.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +44.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +59.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン9♠（フラッシュ完成）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>18%</b>・上のペア 0%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>コール 97%</span>・<span>レイズ 11.3 3%</span> <span class="ev">EV +33.0</span></div>
+<div class="hand"><b>KK</b><span>コール 89%</span>・<span>レイズ 11.3 11%</span> <span class="ev">EV +25.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 92%</span>・<span>レイズ 11.3 8%</span> <span class="ev">EV +29.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンK♥（オーバーカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 12%・中身のトリップス以上 <b>13%</b>・上のペア 55%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 167.1 67%</span>・<span>コール 33%</span> <span class="ev">EV +180.9</span></div>
+<div class="hand"><b>KK</b><span>オールイン 167.1 63%</span>・<span>コール 37%</span> <span class="ev">EV +236.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 95%</span>・<span class="fold">フォールド 4%</span>・<span>オールイン 167.1 1%</span> <span class="ev">EV +3.5</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 88%</span>・<span>チェック 12%</span> <span class="ev">EV +60.0</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 97%</span>・<span>チェック 3%</span> <span class="ev">EV +55.8</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 97%</span>・<span>チェック 3%</span> <span class="ev">EV +53.2</span></div>
+</div>
+</details>
+<details><summary>7♠7♦6♣　<span class="mut">16場面・<span class="fold">降りる場面 1</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 1%・中身のトリップス以上 <b>4%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 28.3 70%</span>・<span>コール 30%</span> <span class="ev">EV +70.0</span></div>
+<div class="hand"><b>KK</b><span>レイズ 28.3 78%</span>・<span>コール 22%</span> <span class="ev">EV +66.5</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 28.3 84%</span>・<span>コール 16%</span> <span class="ev">EV +62.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5→自分レイズ28.3→相手レイズ57.1</div>
+<div class="meta">相手がこの動きをする頻度 14%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>64%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 86.5 83%</span>・<span>コール 17%</span> <span class="ev">EV +170.3</span></div>
+<div class="hand"><b>KK</b><span>レイズ 86.5 82%</span>・<span>コール 18%</span> <span class="ev">EV +167.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 86.5 66%</span>・<span>コール 34%</span> <span class="ev">EV +158.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5→自分レイズ28.3→相手レイズ57.1→自分レイズ86.5→相手オールイン187</div>
+<div class="meta">相手がこの動きをする頻度 43%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>82%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +253.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +252.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +237.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3</div>
+<div class="meta">相手がこの動きをする頻度 7%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 77 75%</span>・<span>コール 25%</span> <span class="ev">EV +152.9</span></div>
+<div class="hand"><b>KK</b><span>レイズ 77 84%</span>・<span>コール 16%</span> <span class="ev">EV +150.1</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 77 75%</span>・<span>コール 25%</span> <span class="ev">EV +141.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分レイズ77→相手オールイン187</div>
+<div class="meta">相手がこの動きをする頻度 53%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>79%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +240.6</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +240.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +230.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5→自分コール<br><b>ターンJ♥（関係ないカード）</b>：相手ベット7.7</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>12%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 54.3 94%</span>・<span>コール 6%</span> <span class="ev">EV +56.2</span></div>
+<div class="hand"><b>KK</b><span>レイズ 54.3 51%</span>・<span>コール 49%</span> <span class="ev">EV +53.8</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 54.3 91%</span>・<span>コール 9%</span> <span class="ev">EV +50.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5→自分レイズ28.3→相手レイズ57.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：相手ベット48.4</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>45%</b>・上のペア 0%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 52%</span>・<span>オールイン 129.9 48%</span> <span class="ev">EV +119.1</span></div>
+<div class="hand"><b>KK</b><span>オールイン 129.9 50%</span>・<span>コール 50%</span> <span class="ev">EV +124.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 92%</span>・<span>オールイン 129.9 8%</span> <span class="ev">EV +46.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンJ♥（関係ないカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 3%・中身のトリップス以上 <b>25%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 167.1 91%</span>・<span>コール 9%</span> <span class="ev">EV +202.2</span></div>
+<div class="hand"><b>KK</b><span>オールイン 167.1 100%</span> <span class="ev">EV +201.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 167.1 66%</span>・<span>コール 34%</span> <span class="ev">EV +113.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターンJ♥（関係ないカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 41%・中身のトリップス以上 <b>41%</b>・上のペア 0%・降りる境目 <b>66%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 139.7 55%</span>・<span>コール 45%</span> <span class="ev">EV +95.1</span></div>
+<div class="hand"><b>KK</b><span>オールイン 139.7 85%</span>・<span>コール 15%</span> <span class="ev">EV +102.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 77%</span>・<span>オールイン 139.7 23%</span> <span class="ev">EV +49.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターンJ♥（関係ないカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>10%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 60%</span>・<span>コール 40%</span> <span class="ev">EV +38.8</span></div>
+<div class="hand"><b>KK</b><span>コール 52%</span>・<span>レイズ 48.4 48%</span> <span class="ev">EV +38.6</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 48.4 74%</span>・<span>コール 26%</span> <span class="ev">EV +37.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5→自分コール<br><b>ターン5♥（つながるカード）</b>：相手ベット7.7</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 57%</span>・<span>レイズ 54.3 43%</span> <span class="ev">EV +65.7</span></div>
+<div class="hand"><b>KK</b><span>コール 85%</span>・<span>レイズ 54.3 15%</span> <span class="ev">EV +64.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 74%</span>・<span>レイズ 54.3 26%</span> <span class="ev">EV +61.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手ベット5.5→自分レイズ28.3→相手レイズ57.1→自分コール<br><b>ターン5♥（つながるカード）</b>：相手ベット48.4</div>
+<div class="meta">相手がこの動きをする頻度 98%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>コール 79%</span>・<span>オールイン 129.9 21%</span> <span class="ev">EV +229.9</span></div>
+<div class="hand"><b>KK</b><span>オールイン 129.9 100%</span> <span class="ev">EV +227.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 129.9 100%</span> <span class="ev">EV +220.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン5♥（つながるカード）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 48%・中身のトリップス以上 <b>6%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 63.6 100%</span> <span class="ev">EV +111.4</span></div>
+<div class="hand"><b>KK</b><span>レイズ 63.6 94%</span>・<span>コール 6%</span> <span class="ev">EV +109.0</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 63.6 100%</span> <span class="ev">EV +106.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターン5♥（つながるカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 93%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>68%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +217.7</span></div>
+<div class="hand"><b>KK</b><span>オールイン 139.7 99%</span> <span class="ev">EV +213.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 139.7 100%</span> <span class="ev">EV +208.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン5♥（つながるカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>6%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>コール 66%</span>・<span>レイズ 48.4 34%</span> <span class="ev">EV +48.3</span></div>
+<div class="hand"><b>KK</b><span>コール 80%</span>・<span>レイズ 48.4 20%</span> <span class="ev">EV +47.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 80%</span>・<span>レイズ 48.4 20%</span> <span class="ev">EV +45.6</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンK♥（オーバーカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 10%・中身のトリップス以上 <b>25%</b>・上のペア 48%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 167.1 80%</span>・<span>コール 20%</span> <span class="ev">EV +146.6</span></div>
+<div class="hand"><b>KK</b><span>コール 96%</span>・<span>オールイン 167.1 4%</span> <span class="ev">EV +213.1</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 167.1 78%</span>・<span>コール 14%</span>・<span class="fold">フォールド 8%</span> <span class="ev">EV +0.7</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 82%</span>・<span>チェック 18%</span> <span class="ev">EV +58.7</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 88%</span>・<span>チェック 12%</span> <span class="ev">EV +55.4</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 90%</span>・<span>チェック 10%</span> <span class="ev">EV +52.1</span></div>
+</div>
+</details>
+<details><summary>9♠9♦4♣　<span class="mut">7場面・<span class="fold">降りる場面 1</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3</div>
+<div class="meta">相手がこの動きをする頻度 15%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>コール 52%</span>・<span>レイズ 77 48%</span> <span class="ev">EV +159.2</span></div>
+<div class="hand"><b>KK</b><span>レイズ 77 68%</span>・<span>コール 32%</span> <span class="ev">EV +150.5</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 77 75%</span>・<span>コール 25%</span> <span class="ev">EV +144.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分レイズ77→相手オールイン187</div>
+<div class="meta">相手がこの動きをする頻度 58%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>79%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +255.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +242.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +233.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターン2♥（関係ないカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 95%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>65%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +223.8</span></div>
+<div class="hand"><b>KK</b><span>オールイン 139.7 96%</span>・<span>コール 4%</span> <span class="ev">EV +215.7</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 139.7 100%</span> <span class="ev">EV +212.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン2♥（関係ないカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>3%</b>・上のペア 0%・降りる境目 <b>53%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 58%</span>・<span>コール 42%</span> <span class="ev">EV +65.4</span></div>
+<div class="hand"><b>KK</b><span>レイズ 48.4 100%</span> <span class="ev">EV +63.3</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 48.4 79%</span>・<span>コール 21%</span> <span class="ev">EV +60.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手レイズ47.3→自分コール<br><b>ターン8♥（つながるカード）</b>：相手ベット49.7</div>
+<div class="meta">相手がこの動きをする頻度 85%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>68%</b></div>
+<div class="hand"><b>AA</b><span>コール 92%</span>・<span>オールイン 139.7 8%</span> <span class="ev">EV +223.8</span></div>
+<div class="hand"><b>KK</b><span>オールイン 139.7 97%</span>・<span>コール 3%</span> <span class="ev">EV +216.6</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 139.7 85%</span>・<span>コール 15%</span> <span class="ev">EV +213.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン8♥（つながるカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 93%</span>・<span>コール 7%</span> <span class="ev">EV +51.1</span></div>
+<div class="hand"><b>KK</b><span>レイズ 48.4 98%</span>・<span>コール 2%</span> <span class="ev">EV +50.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 64%</span>・<span>レイズ 48.4 36%</span> <span class="ev">EV +49.2</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンK♥（オーバーカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 10%・中身のトリップス以上 <b>33%</b>・上のペア 40%・降りる境目 <b>70%</b></div>
+<div class="hand"><b>AA</b><span>コール 88%</span>・<span>オールイン 167.1 12%</span> <span class="ev">EV +123.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +199.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 85%</span>・<span class="fold">フォールド 15%</span> <span class="ev">EV +0.2</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 90%</span>・<span>チェック 10%</span> <span class="ev">EV +63.4</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 97%</span>・<span>チェック 3%</span> <span class="ev">EV +60.2</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 94%</span>・<span>チェック 6%</span> <span class="ev">EV +56.5</span></div>
+</div>
+</details>
+<details><summary>9♠9♦8♣　<span class="mut">7場面・<span class="fold">降りる場面 2</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン3♥（関係ないカード）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 59%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 63.6 99%</span>・<span>コール 1%</span> <span class="ev">EV +108.8</span></div>
+<div class="hand"><b>KK</b><span>レイズ 63.6 64%</span>・<span>コール 36%</span> <span class="ev">EV +106.0</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 63.6 87%</span>・<span>コール 13%</span> <span class="ev">EV +106.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン3♥（関係ないカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 96%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 48.4 82%</span>・<span>コール 18%</span> <span class="ev">EV +51.1</span></div>
+<div class="hand"><b>KK</b><span>レイズ 48.4 64%</span>・<span>コール 36%</span> <span class="ev">EV +50.2</span></div>
+<div class="hand"><b>QQ</b><span>コール 69%</span>・<span>レイズ 48.4 31%</span> <span class="ev">EV +48.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンT♥（つながるカード）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>30%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +34.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +36.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +40.8</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンT♥（つながるカード）</b>：相手チェック→自分ベット48.5→相手オールイン167.1</div>
+<div class="meta">相手がこの動きをする頻度 8%・中身のトリップス以上 <b>76%</b>・上のペア 0%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span> <span class="ev">EV +16.6</span></div>
+<div class="hand"><b>KK</b><span>コール 60%</span>・<span class="fold">フォールド 40%</span> <span class="ev">EV +0.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 79%</span>・<span class="fold">フォールド 21%</span> <span class="ev">EV +0.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターンT♥（つながるカード）</b>：相手ベット5.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>19%</b>・上のペア 0%・降りる境目 <b>50%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +23.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +24.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +25.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンK♥（オーバーカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 13%・中身のトリップス以上 <b>45%</b>・上のペア 26%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 167.1 67%</span>・<span>コール 33%</span> <span class="ev">EV +72.9</span></div>
+<div class="hand"><b>KK</b><span>コール 97%</span>・<span>オールイン 167.1 3%</span> <span class="ev">EV +167.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 94%</span>・<span>オールイン 167.1 6%</span> <span class="ev">EV +3.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターンK♥（オーバーカード）</b>：相手ベット38.8</div>
+<div class="meta">相手がこの動きをする頻度 7%・中身のトリップス以上 <b>32%</b>・上のペア 7%・降りる境目 <b>50%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span> <span class="ev">EV +14.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +107.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +2.6</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 79%</span>・<span>チェック 21%</span> <span class="ev">EV +44.7</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 94%</span>・<span>チェック 6%</span> <span class="ev">EV +43.4</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 82%</span>・<span>チェック 18%</span> <span class="ev">EV +42.8</span></div>
+</div>
+</details>
+<details><summary>Q♠Q♦4♣　<span class="mut">6場面・<span class="fold">降りる場面 2</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン2♥（関係ないカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 4%・中身のトリップス以上 <b>71%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>コール 95%</span>・<span>オールイン 167.1 5%</span> <span class="ev">EV +16.2</span></div>
+<div class="hand"><b>KK</b><span>コール 80%</span>・<span>オールイン 167.1 20%</span> <span class="ev">EV +6.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +235.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターン2♥（関係ないカード）</b>：相手ベット38.8</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>38%</b>・上のペア 0%・降りる境目 <b>52%</b></div>
+<div class="hand"><b>AA</b><span>コール 98%</span>・<span>オールイン 187 2%</span> <span class="ev">EV +14.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +3.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +110.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンJ♥（つながるカード）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 100%・中身のトリップス以上 <b>38%</b>・上のペア 0%・降りる境目 <b>60%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +40.1</span></div>
+<div class="hand"><b>KK</b><span>コール 97%</span>・<span>レイズ 27.6 3%</span> <span class="ev">EV +35.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 53%</span>・<span>レイズ 27.6 47%</span> <span class="ev">EV +144.2</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンJ♥（つながるカード）</b>：相手チェック→自分ベット13.5→相手レイズ63.6</div>
+<div class="meta">相手がこの動きをする頻度 16%・中身のトリップス以上 <b>64%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>コール 92%</span>・<span class="fold">フォールド 8%</span> <span class="ev">EV +1.6</span></div>
+<div class="hand"><b>KK</b><span class="fold">フォールド 70%</span>・<span>コール 30%</span> <span class="ev">EV -0.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +216.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分チェック<br><b>ターンJ♥（つながるカード）</b>：相手ベット38.8</div>
+<div class="meta">相手がこの動きをする頻度 18%・中身のトリップス以上 <b>43%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +10.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +4.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +115.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンA♥（オーバーカード）</b>：相手チェック→自分ベット13.5→相手レイズ63.6</div>
+<div class="meta">相手がこの動きをする頻度 16%・中身のトリップス以上 <b>57%</b>・上のペア 1%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +191.1</span></div>
+<div class="hand"><b>KK</b><span>コール 90%</span>・<span>オールイン 167.1 9%</span> <span class="ev">EV +4.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +193.9</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 100%</span> <span class="ev">EV +31.5</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 100%</span> <span class="ev">EV +29.0</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 100%</span> <span class="ev">EV +53.0</span></div>
+</div>
+</details>
+<details><summary>K♠K♦5♣　<span class="mut">4場面・<span class="fold">降りる場面 4</span></span></summary>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン2♥（関係ないカード）</b>：相手チェック→自分ベット48.5→相手レイズ97</div>
+<div class="meta">相手がこの動きをする頻度 7%・中身のトリップス以上 <b>77%</b>・上のペア 0%・降りる境目 <b>73%</b></div>
+<div class="hand"><b>AA</b><span>コール 89%</span>・<span class="fold">フォールド 9%</span>・<span>オールイン 167.1 2%</span> <span class="ev">EV +8.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +265.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 99%</span> <span class="ev">EV +2.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン4♥（つながるカード）</b>：相手ベット13.5</div>
+<div class="meta">相手がこの動きをする頻度 9%・中身のトリップス以上 <b>31%</b>・上のペア 0%・降りる境目 <b>60%</b></div>
+<div class="hand"><b>AA</b><span>コール 66%</span>・<span>レイズ 63.6 34%</span> <span class="ev">EV +49.5</span></div>
+<div class="hand"><b>KK</b><span>コール 78%</span>・<span>レイズ 63.6 22%</span> <span class="ev">EV +135.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 73%</span>・<span>レイズ 63.6 27%</span> <span class="ev">EV +43.4</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターン4♥（つながるカード）</b>：相手チェック→自分ベット48.5→相手オールイン167.1</div>
+<div class="meta">相手がこの動きをする頻度 4%・中身のトリップス以上 <b>76%</b>・上のペア 0%・降りる境目 <b>73%</b></div>
+<div class="hand"><b>AA</b><span>コール 54%</span>・<span class="fold">フォールド 46%</span> <span class="ev">EV +2.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +280.9</span></div>
+<div class="hand"><b>QQ</b><span class="fold">フォールド 98%</span>・<span>コール 2%</span> <span class="ev">EV -0.1</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：相手チェック→自分ベット19.9→相手コール<br><b>ターンQ♥（オーバーカード）</b>：相手チェック→自分ベット13.5→相手レイズ63.6</div>
+<div class="meta">相手がこの動きをする頻度 12%・中身のトリップス以上 <b>62%</b>・上のペア 0%・降りる境目 <b>64%</b></div>
+<div class="hand"><b>AA</b><span>コール 83%</span>・<span class="fold">フォールド 17%</span> <span class="ev">EV +1.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +210.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +199.8</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：相手チェック</div>
+<div class="hand"><b>AA</b><span>ベット 19.9 100%</span> <span class="ev">EV +27.1</span></div>
+<div class="hand"><b>KK</b><span>ベット 19.9 100%</span> <span class="ev">EV +45.6</span></div>
+<div class="hand"><b>QQ</b><span>ベット 19.9 100%</span> <span class="ev">EV +25.4</span></div>
+</div>
+</details>
+</section>
+<section><h2>3betポット・自分OOP</h2><p class="lead">BTN 4bb オープン → BB(自分) 20bb 3bet → BTN コール</p>
+<h3 style="font-size:15px;margin:8px 0 4px">① フロップの時点で相手がトリップス以上を持っている割合</h3><div class="scroll"><table><tr><th>ボード</th><th>自分AA</th><th>自分KK</th><th>自分QQ</th></tr>
+<tr><td>5♠5♦2♣</td><td class="num">5%</td><td class="num">5%</td><td class="num">6%</td></tr>
+<tr><td>7♠7♦2♣</td><td class="num">2%</td><td class="num">2%</td><td class="num">2%</td></tr>
+<tr><td>7♠7♦2♠（2トーン）</td><td class="num">2%</td><td class="num">2%</td><td class="num">2%</td></tr>
+<tr><td>7♠7♦6♣</td><td class="num">5%</td><td class="num">5%</td><td class="num">5%</td></tr>
+<tr><td>9♠9♦4♣</td><td class="num">6%</td><td class="num">7%</td><td class="num">7%</td></tr>
+<tr><td>9♠9♦8♣</td><td class="num">9%</td><td class="num">9%</td><td class="num">10%</td></tr>
+<tr><td>Q♠Q♦4♣</td><td class="num">15%</td><td class="num">15%</td><td class="num">—</td></tr>
+<tr><td>K♠K♦5♣</td><td class="num">11%</td><td class="num">—</td><td class="num">—</td></tr>
+</table></div><p class="lead">自分の持っているカードで相手の組み合わせが減る分（ブロッカー）を計算済み。AAとKKで数字が違うのはそのため。</p>
+<h3 style="font-size:15px;margin:12px 0 4px">② 相手が攻めてきた場面ごと（ボード別）</h3>
+<details><summary>5♠5♦2♣　<span class="mut">12場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 68%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>コール 81%</span>・<span>レイズ 34.1 19%</span> <span class="ev">EV +88.2</span></div>
+<div class="hand"><b>KK</b><span>コール 55%</span>・<span>レイズ 34.1 45%</span> <span class="ev">EV +77.7</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 34.1 88%</span>・<span>コール 12%</span> <span class="ev">EV +74.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン9♥（関係ないカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 1%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +274.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +269.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +270.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン9♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 44%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>コール 90%</span>・<span>オールイン 156.8 10%</span> <span class="ev">EV +151.1</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 96%</span>・<span>コール 4%</span> <span class="ev">EV +145.9</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +144.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン9♥（関係ないカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 71%・中身のトリップス以上 <b>13%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 80%</span>・<span>レイズ 94.5 20%</span> <span class="ev">EV +114.9</span></div>
+<div class="hand"><b>KK</b><span>レイズ 94.5 100%</span> <span class="ev">EV +110.8</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 100%</span> <span class="ev">EV +110.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン9♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>13%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 91%</span>・<span>レイズ 92.6 9%</span> <span class="ev">EV +91.7</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 98%</span>・<span>コール 2%</span> <span class="ev">EV +87.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +86.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン4♥（つながるカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 5%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>76%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +269.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +258.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +260.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン4♥（つながるカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 42%・中身のトリップス以上 <b>3%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>コール 81%</span>・<span>オールイン 156.8 19%</span> <span class="ev">EV +177.1</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 100%</span> <span class="ev">EV +172.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +171.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン4♥（つながるカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 63%・中身のトリップス以上 <b>8%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +132.7</span></div>
+<div class="hand"><b>KK</b><span>コール 60%</span>・<span>レイズ 94.5 40%</span> <span class="ev">EV +124.3</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 100%</span> <span class="ev">EV +124.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン4♥（つながるカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 29%・中身のトリップス以上 <b>10%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 91%</span>・<span>レイズ 92.6 9%</span> <span class="ev">EV +106.6</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 86%</span>・<span>コール 14%</span> <span class="ev">EV +98.0</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +98.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>13%</b>・上のペア 25%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +180.2</span></div>
+<div class="hand"><b>QQ</b><span>コール 64%</span>・<span>オールイン 156.8 36%</span> <span class="ev">EV +47.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>21%</b>・上のペア 12%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 94.5 88%</span>・<span>コール 12%</span> <span class="ev">EV +90.1</span></div>
+<div class="hand"><b>KK</b><span>コール 82%</span>・<span>レイズ 94.5 18%</span> <span class="ev">EV +143.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 86%</span>・<span>レイズ 94.5 14%</span> <span class="ev">EV +35.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 22%・中身のトリップス以上 <b>9%</b>・上のペア 28%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +130.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +20.5</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>チェック 56%</span>・<span>ベット 23.2 44%</span> <span class="ev">EV +83.8</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 61%</span>・<span>チェック 39%</span> <span class="ev">EV +73.5</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 76%</span>・<span>チェック 24%</span> <span class="ev">EV +70.1</span></div>
+</div>
+</details>
+<details><summary>7♠7♦2♣　<span class="mut">23場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1</div>
+<div class="meta">相手がこの動きをする頻度 9%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>67%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +188.4</span></div>
+<div class="hand"><b>KK</b><span>オールイン 180 52%</span>・<span>コール 48%</span> <span class="ev">EV +175.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 180 98%</span>・<span>コール 2%</span> <span class="ev">EV +175.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 66%・中身のトリップス以上 <b>3%</b>・上のペア 0%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>コール 87%</span>・<span>レイズ 34.1 13%</span> <span class="ev">EV +104.2</span></div>
+<div class="hand"><b>KK</b><span>レイズ 34.1 98%</span>・<span>コール 2%</span> <span class="ev">EV +95.5</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 34.1 91%</span>・<span>コール 9%</span> <span class="ev">EV +92.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7</div>
+<div class="meta">相手がこの動きをする頻度 11%・中身のトリップス以上 <b>2%</b>・上のペア 0%・降りる境目 <b>70%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +202.7</span></div>
+<div class="hand"><b>KK</b><span>コール 80%</span>・<span>オールイン 180 20%</span> <span class="ev">EV +191.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 180 92%</span>・<span>コール 8%</span> <span class="ev">EV +191.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 38%・中身のトリップス以上 <b>3%</b>・上のペア 0%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span> <span class="ev">EV +173.6</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 100%</span> <span class="ev">EV +170.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +167.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分ベット48→相手オールイン127.9</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>82%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +301.3</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +299.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +299.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット48</div>
+<div class="meta">相手がこの動きをする頻度 60%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 60%</span>・<span>オールイン 127.9 40%</span> <span class="ev">EV +239.7</span></div>
+<div class="hand"><b>KK</b><span>オールイン 127.9 100%</span> <span class="ev">EV +236.5</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 127.9 100%</span> <span class="ev">EV +235.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 37%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 93%</span>・<span>レイズ 94.5 7%</span> <span class="ev">EV +128.0</span></div>
+<div class="hand"><b>KK</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 100%</span> <span class="ev">EV +125.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分ベット45.7→相手オールイン116.3</div>
+<div class="meta">相手がこの動きをする頻度 45%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>84%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +310.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +309.2</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +308.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット45.7</div>
+<div class="meta">相手がこの動きをする頻度 62%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 116.3 78%</span>・<span>コール 22%</span> <span class="ev">EV +255.7</span></div>
+<div class="hand"><b>KK</b><span>オールイン 116.3 100%</span> <span class="ev">EV +252.9</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 116.3 100%</span> <span class="ev">EV +252.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 26%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>コール 94%</span>・<span>レイズ 92.6 6%</span> <span class="ev">EV +130.5</span></div>
+<div class="hand"><b>KK</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +129.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン6♥（つながるカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>77%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +275.5</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +272.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +272.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン6♥（つながるカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 44%・中身のトリップス以上 <b>8%</b>・上のペア 0%・降りる境目 <b>64%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +169.5</span></div>
+<div class="hand"><b>KK</b><span>コール 98%</span>・<span>オールイン 156.8 2%</span> <span class="ev">EV +163.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 60%</span>・<span>コール 40%</span> <span class="ev">EV +159.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターン6♥（つながるカード）</b>：自分チェック→相手ベット48</div>
+<div class="meta">相手がこの動きをする頻度 82%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>コール 92%</span>・<span>オールイン 127.9 8%</span> <span class="ev">EV +242.5</span></div>
+<div class="hand"><b>KK</b><span>オールイン 127.9 100%</span> <span class="ev">EV +237.2</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 127.9 100%</span> <span class="ev">EV +235.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン6♥（つながるカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 68%・中身のトリップス以上 <b>8%</b>・上のペア 0%・降りる境目 <b>60%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +133.7</span></div>
+<div class="hand"><b>KK</b><span>レイズ 94.5 100%</span> <span class="ev">EV +131.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 100%</span> <span class="ev">EV +128.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターン6♥（つながるカード）</b>：自分チェック→相手ベット45.7</div>
+<div class="meta">相手がこの動きをする頻度 94%・中身のトリップス以上 <b>2%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>コール 81%</span>・<span>オールイン 116.3 19%</span> <span class="ev">EV +249.4</span></div>
+<div class="hand"><b>KK</b><span>オールイン 116.3 100%</span> <span class="ev">EV +245.9</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 116.3 100%</span> <span class="ev">EV +245.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン6♥（つながるカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>4%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +124.0</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 98%</span>・<span>コール 2%</span> <span class="ev">EV +121.1</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +121.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>0%</b>・上のペア 32%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 96%</span>・<span>コール 4%</span> <span class="ev">EV +183.5</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +176.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 98%</span>・<span>コール 2%</span> <span class="ev">EV +66.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分ベット48→相手オールイン127.9</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>81%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +301.3</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +318.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +299.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット48</div>
+<div class="meta">相手がこの動きをする頻度 56%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 70%</span>・<span>オールイン 127.9 30%</span> <span class="ev">EV +241.9</span></div>
+<div class="hand"><b>KK</b><span>コール 98%</span>・<span>オールイン 127.9 2%</span> <span class="ev">EV +248.3</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 127.9 100%</span> <span class="ev">EV +235.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>10%</b>・上のペア 20%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 94%</span>・<span>レイズ 94.5 6%</span> <span class="ev">EV +119.2</span></div>
+<div class="hand"><b>KK</b><span>レイズ 94.5 72%</span>・<span>コール 28%</span> <span class="ev">EV +127.0</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 66%</span>・<span>コール 34%</span> <span class="ev">EV +46.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分ベット45.7→相手オールイン116.3</div>
+<div class="meta">相手がこの動きをする頻度 56%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>84%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +310.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +327.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +309.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット45.7</div>
+<div class="meta">相手がこの動きをする頻度 58%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 116.3 91%</span>・<span>コール 9%</span> <span class="ev">EV +255.3</span></div>
+<div class="hand"><b>KK</b><span>オールイン 116.3 84%</span>・<span>コール 16%</span> <span class="ev">EV +265.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 116.3 100%</span> <span class="ev">EV +252.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 20%・中身のトリップス以上 <b>0%</b>・上のペア 31%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +121.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +30.8</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 60%</span>・<span>チェック 40%</span> <span class="ev">EV +96.9</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 87%</span>・<span>チェック 13%</span> <span class="ev">EV +87.9</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 85%</span>・<span>チェック 15%</span> <span class="ev">EV +84.9</span></div>
+</div>
+</details>
+<details><summary>7♠7♦2♠（2トーン）　<span class="mut">13場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 62%・中身のトリップス以上 <b>3%</b>・上のペア 0%・降りる境目 <b>60%</b></div>
+<div class="hand"><b>AA</b><span>コール 86%</span>・<span>レイズ 34.1 14%</span> <span class="ev">EV +85.0</span></div>
+<div class="hand"><b>KK</b><span>レイズ 34.1 64%</span>・<span>コール 36%</span> <span class="ev">EV +77.0</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 34.1 90%</span>・<span>コール 10%</span> <span class="ev">EV +75.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手オールイン180</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +190.6</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +169.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +166.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 38%・中身のトリップス以上 <b>4%</b>・上のペア 0%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 100%</span> <span class="ev">EV +158.2</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 100%</span> <span class="ev">EV +155.0</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +152.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分ベット47→相手オールイン171.9</div>
+<div class="meta">相手がこの動きをする頻度 1%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>68%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +236.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +225.2</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 36%・中身のトリップス以上 <b>9%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 64%</span>・<span>オールイン 171.9 36%</span> <span class="ev">EV +107.5</span></div>
+<div class="hand"><b>KK</b><span>オールイン 171.9 99%</span>・<span>コール 1%</span> <span class="ev">EV +103.7</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 171.9 100%</span> <span class="ev">EV +102.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 26%・中身のトリップス以上 <b>1%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span>コール 59%</span>・<span>オールイン 180 41%</span> <span class="ev">EV +113.2</span></div>
+<div class="hand"><b>KK</b><span>オールイン 180 99%</span>・<span>コール 1%</span> <span class="ev">EV +114.7</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 180 100%</span> <span class="ev">EV +113.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン9♠（フラッシュ完成）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 7%・中身のトリップス以上 <b>20%</b>・上のペア 0%・降りる境目 <b>87%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +151.3</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +153.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +145.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン9♠（フラッシュ完成）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 58%・中身のトリップス以上 <b>21%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>コール 69%</span>・<span>レイズ 66.9 31%</span> <span class="ev">EV +50.3</span></div>
+<div class="hand"><b>KK</b><span>コール 58%</span>・<span>レイズ 66.9 42%</span> <span class="ev">EV +48.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 60%</span>・<span>レイズ 66.9 40%</span> <span class="ev">EV +46.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン9♠（フラッシュ完成）</b>：自分チェック→相手ベット11.3</div>
+<div class="meta">相手がこの動きをする頻度 96%・中身のトリップス以上 <b>20%</b>・上のペア 0%・降りる境目 <b>67%</b></div>
+<div class="hand"><b>AA</b><span>コール 97%</span>・<span>レイズ 60.8 3%</span> <span class="ev">EV +44.7</span></div>
+<div class="hand"><b>KK</b><span>コール 99%</span> <span class="ev">EV +37.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 98%</span>・<span>レイズ 60.8 2%</span> <span class="ev">EV +36.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン9♠（フラッシュ完成）</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 58%・中身のトリップス以上 <b>15%</b>・上のペア 0%・降りる境目 <b>65%</b></div>
+<div class="hand"><b>AA</b><span>コール 86%</span>・<span>レイズ 55.1 14%</span> <span class="ev">EV +38.1</span></div>
+<div class="hand"><b>KK</b><span>コール 92%</span>・<span>レイズ 55.1 8%</span> <span class="ev">EV +34.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 88%</span>・<span>レイズ 55.1 12%</span> <span class="ev">EV +34.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>2%</b>・上のペア 29%・降りる境目 <b>60%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 100%</span> <span class="ev">EV +168.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +185.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +73.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 30%・中身のトリップス以上 <b>11%</b>・上のペア 22%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 71%</span>・<span>レイズ 94.5 29%</span> <span class="ev">EV +101.4</span></div>
+<div class="hand"><b>KK</b><span>レイズ 94.5 94%</span>・<span>コール 6%</span> <span class="ev">EV +132.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +29.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 22%・中身のトリップス以上 <b>0%</b>・上のペア 32%・降りる境目 <b>53%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 92.6 95%</span>・<span>コール 5%</span> <span class="ev">EV +118.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +130.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 96%</span>・<span>レイズ 92.6 4%</span> <span class="ev">EV +21.9</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 60%</span>・<span>チェック 40%</span> <span class="ev">EV +80.8</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 74%</span>・<span>チェック 26%</span> <span class="ev">EV +72.3</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 80%</span>・<span>チェック 20%</span> <span class="ev">EV +69.5</span></div>
+</div>
+</details>
+<details><summary>7♠7♦6♣　<span class="mut">17場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 66%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 77%</span>・<span>レイズ 34.1 23%</span> <span class="ev">EV +80.2</span></div>
+<div class="hand"><b>KK</b><span>コール 54%</span>・<span>レイズ 34.1 46%</span> <span class="ev">EV +74.5</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 34.1 99%</span>・<span>コール 1%</span> <span class="ev">EV +71.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7</div>
+<div class="meta">相手がこの動きをする頻度 1%・中身のトリップス以上 <b>6%</b>・上のペア 0%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +178.4</span></div>
+<div class="hand"><b>KK</b><span>オールイン 180 61%</span>・<span>コール 39%</span> <span class="ev">EV +171.0</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 180 96%</span>・<span>コール 4%</span> <span class="ev">EV +170.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 36%・中身のトリップス以上 <b>9%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 99%</span> <span class="ev">EV +149.8</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 100%</span> <span class="ev">EV +149.7</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +148.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット11.3</div>
+<div class="meta">相手がこの動きをする頻度 64%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>コール 64%</span>・<span>レイズ 60.8 36%</span> <span class="ev">EV +81.3</span></div>
+<div class="hand"><b>KK</b><span>レイズ 60.8 100%</span> <span class="ev">EV +81.9</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 60.8 100%</span> <span class="ev">EV +80.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分ベット45.7→相手オールイン116.3</div>
+<div class="meta">相手がこの動きをする頻度 55%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>87%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +310.3</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +308.9</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット45.7</div>
+<div class="meta">相手がこの動きをする頻度 64%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 116.3 61%</span>・<span>コール 39%</span> <span class="ev">EV +255.4</span></div>
+<div class="hand"><b>KK</b><span>オールイン 116.3 100%</span> <span class="ev">EV +252.2</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 116.3 100%</span> <span class="ev">EV +251.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンJ♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 26%・中身のトリップス以上 <b>3%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 89%</span>・<span>レイズ 92.6 11%</span> <span class="ev">EV +120.2</span></div>
+<div class="hand"><b>KK</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +119.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン5♥（つながるカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +231.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +225.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +224.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン5♥（つながるカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 44%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +134.2</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 56%</span>・<span>コール 44%</span> <span class="ev">EV +131.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +131.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン5♥（つながるカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 73%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +104.4</span></div>
+<div class="hand"><b>KK</b><span>オールイン 171.9 99%</span>・<span>コール 1%</span> <span class="ev">EV +101.9</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 171.9 100%</span> <span class="ev">EV +101.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターン5♥（つながるカード）</b>：自分チェック→相手ベット45.7</div>
+<div class="meta">相手がこの動きをする頻度 95%・中身のトリップス以上 <b>6%</b>・上のペア 0%・降りる境目 <b>74%</b></div>
+<div class="hand"><b>AA</b><span>コール 52%</span>・<span>オールイン 116.3 48%</span> <span class="ev">EV +213.8</span></div>
+<div class="hand"><b>KK</b><span>オールイン 116.3 99%</span> <span class="ev">EV +212.3</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 116.3 100%</span> <span class="ev">EV +212.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン5♥（つながるカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>8%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span> <span class="ev">EV +91.9</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 100%</span> <span class="ev">EV +90.6</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +90.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>1%</b>・上のペア 35%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 100%</span> <span class="ev">EV +179.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +177.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 95%</span>・<span>コール 5%</span> <span class="ev">EV +50.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>19%</b>・上のペア 14%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 171.9 86%</span>・<span>コール 14%</span> <span class="ev">EV +83.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +126.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +35.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分ベット45.7→相手オールイン116.3</div>
+<div class="meta">相手がこの動きをする頻度 41%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>88%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +310.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +327.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +309.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分レイズ34.1→相手レイズ63.7→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット45.7</div>
+<div class="meta">相手がこの動きをする頻度 55%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 116.3 100%</span> <span class="ev">EV +255.0</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +266.9</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 116.3 100%</span> <span class="ev">EV +252.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 23%・中身のトリップス以上 <b>2%</b>・上のペア 31%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 92.6 98%</span>・<span>コール 2%</span> <span class="ev">EV +125.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +129.7</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +22.9</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 54%</span>・<span>チェック 46%</span> <span class="ev">EV +77.7</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 67%</span>・<span>チェック 33%</span> <span class="ev">EV +70.8</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 80%</span>・<span>チェック 20%</span> <span class="ev">EV +67.5</span></div>
+</div>
+</details>
+<details><summary>9♠9♦4♣　<span class="mut">18場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>2%</b>・上のペア 0%・降りる境目 <b>65%</b></div>
+<div class="hand"><b>AA</b><span>コール 50%</span>・<span>レイズ 81.3 50%</span> <span class="ev">EV +181.6</span></div>
+<div class="hand"><b>KK</b><span>コール 81%</span>・<span>レイズ 81.3 19%</span> <span class="ev">EV +168.9</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 81.3 95%</span>・<span>コール 5%</span> <span class="ev">EV +167.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分レイズ81.3→相手オールイン180</div>
+<div class="meta">相手がこの動きをする頻度 37%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>82%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +264.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +252.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +252.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 69%・中身のトリップス以上 <b>9%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 65%</span>・<span>レイズ 34.1 35%</span> <span class="ev">EV +83.2</span></div>
+<div class="hand"><b>KK</b><span>レイズ 34.1 64%</span>・<span>コール 36%</span> <span class="ev">EV +74.5</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 34.1 92%</span>・<span>コール 8%</span> <span class="ev">EV +71.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン2♥（関係ないカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +276.1</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +272.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +271.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 48%・中身のトリップス以上 <b>6%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +172.2</span></div>
+<div class="hand"><b>KK</b><span>コール 72%</span>・<span>オールイン 156.8 28%</span> <span class="ev">EV +164.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +162.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット48</div>
+<div class="meta">相手がこの動きをする頻度 92%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>70%</b></div>
+<div class="hand"><b>AA</b><span>コール 99%</span> <span class="ev">EV +243.9</span></div>
+<div class="hand"><b>KK</b><span>オールイン 127.9 99%</span>・<span>コール 1%</span> <span class="ev">EV +233.2</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 127.9 100%</span> <span class="ev">EV +234.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 75%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +132.8</span></div>
+<div class="hand"><b>KK</b><span>コール 94%</span>・<span>レイズ 94.5 6%</span> <span class="ev">EV +123.1</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 100%</span> <span class="ev">EV +118.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>7%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +117.4</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 86%</span>・<span>コール 14%</span> <span class="ev">EV +113.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +112.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン8♥（つながるカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 6%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>77%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +272.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +268.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +269.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン8♥（つながるカード）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 69%・中身のトリップス以上 <b>18%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>コール 55%</span>・<span>レイズ 66.9 45%</span> <span class="ev">EV +107.8</span></div>
+<div class="hand"><b>KK</b><span>レイズ 66.9 100%</span> <span class="ev">EV +105.9</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 66.9 100%</span> <span class="ev">EV +101.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターン8♥（つながるカード）</b>：自分チェック→相手ベット48</div>
+<div class="meta">相手がこの動きをする頻度 88%・中身のトリップス以上 <b>4%</b>・上のペア 0%・降りる境目 <b>71%</b></div>
+<div class="hand"><b>AA</b><span>コール 94%</span>・<span>オールイン 127.9 6%</span> <span class="ev">EV +229.1</span></div>
+<div class="hand"><b>KK</b><span>オールイン 127.9 100%</span> <span class="ev">EV +220.8</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 127.9 100%</span> <span class="ev">EV +221.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン8♥（つながるカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 73%・中身のトリップス以上 <b>15%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 51%</span>・<span>レイズ 94.5 49%</span> <span class="ev">EV +105.9</span></div>
+<div class="hand"><b>KK</b><span>レイズ 94.5 100%</span> <span class="ev">EV +103.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 94.5 100%</span> <span class="ev">EV +102.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン8♥（つながるカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>14%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 74%</span>・<span>レイズ 92.6 26%</span> <span class="ev">EV +82.4</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 100%</span> <span class="ev">EV +84.4</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +85.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 30%・中身のトリップス以上 <b>17%</b>・上のペア 28%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 99%</span> <span class="ev">EV +136.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +182.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +28.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分ベット48→相手オールイン127.9</div>
+<div class="meta">相手がこの動きをする頻度 42%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>83%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +300.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +318.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +294.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手レイズ52.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手オールイン127.9</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>69%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +252.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +270.6</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 33%・中身のトリップス以上 <b>26%</b>・上のペア 14%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 94.5 100%</span> <span class="ev">EV +76.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +146.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +22.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 55%・中身のトリップス以上 <b>4%</b>・上のペア 15%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 55.1 100%</span> <span class="ev">EV +82.3</span></div>
+<div class="hand"><b>KK</b><span>コール 89%</span>・<span>レイズ 55.1 11%</span> <span class="ev">EV +88.2</span></div>
+<div class="hand"><b>QQ</b><span>コール 93%</span>・<span>レイズ 55.1 7%</span> <span class="ev">EV +33.4</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 57%</span>・<span>チェック 43%</span> <span class="ev">EV +79.5</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 75%</span>・<span>チェック 25%</span> <span class="ev">EV +71.6</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 81%</span>・<span>チェック 19%</span> <span class="ev">EV +67.9</span></div>
+</div>
+</details>
+<details><summary>9♠9♦8♣　<span class="mut">13場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 66%・中身のトリップス以上 <b>12%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>コール 55%</span>・<span>レイズ 34.1 45%</span> <span class="ev">EV +61.1</span></div>
+<div class="hand"><b>KK</b><span>レイズ 34.1 81%</span>・<span>コール 19%</span> <span class="ev">EV +55.7</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 34.1 90%</span>・<span>コール 10%</span> <span class="ev">EV +55.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン3♥（関係ないカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 9%・中身のトリップス以上 <b>0%</b>・上のペア 0%・降りる境目 <b>76%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +270.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +266.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +267.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン3♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 46%・中身のトリップス以上 <b>16%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 56%</span>・<span>コール 44%</span> <span class="ev">EV +135.2</span></div>
+<div class="hand"><b>KK</b><span>オールイン 156.8 100%</span> <span class="ev">EV +133.1</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +131.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン3♥（関係ないカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 64%・中身のトリップス以上 <b>16%</b>・上のペア 0%・降りる境目 <b>58%</b></div>
+<div class="hand"><b>AA</b><span>コール 92%</span>・<span>オールイン 171.9 8%</span> <span class="ev">EV +102.4</span></div>
+<div class="hand"><b>KK</b><span>コール 90%</span>・<span>オールイン 171.9 10%</span> <span class="ev">EV +95.3</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 171.9 74%</span>・<span>コール 26%</span> <span class="ev">EV +93.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン3♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 34%・中身のトリップス以上 <b>11%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 92.6 66%</span>・<span>コール 34%</span> <span class="ev">EV +97.7</span></div>
+<div class="hand"><b>KK</b><span>レイズ 92.6 100%</span> <span class="ev">EV +100.3</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 92.6 100%</span> <span class="ev">EV +100.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンT♥（つながるカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 3%・中身のトリップス以上 <b>67%</b>・上のペア 0%・降りる境目 <b>72%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +29.6</span></div>
+<div class="hand"><b>KK</b><span>コール 99%</span> <span class="ev">EV +3.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +42.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンT♥（つながるカード）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 68%・中身のトリップス以上 <b>33%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>コール 80%</span>・<span>レイズ 66.9 20%</span> <span class="ev">EV +41.5</span></div>
+<div class="hand"><b>KK</b><span>レイズ 66.9 97%</span>・<span>コール 3%</span> <span class="ev">EV +44.0</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 66.9 100%</span> <span class="ev">EV +53.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンT♥（つながるカード）</b>：自分チェック→相手ベット11.3</div>
+<div class="meta">相手がこの動きをする頻度 93%・中身のトリップス以上 <b>24%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +39.4</span></div>
+<div class="hand"><b>KK</b><span>コール 89%</span>・<span>レイズ 60.8 11%</span> <span class="ev">EV +38.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 60.8 97%</span>・<span>コール 3%</span> <span class="ev">EV +43.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンT♥（つながるカード）</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 67%・中身のトリップス以上 <b>19%</b>・上のペア 0%・降りる境目 <b>53%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +30.7</span></div>
+<div class="hand"><b>KK</b><span>レイズ 55.1 60%</span>・<span>コール 40%</span> <span class="ev">EV +31.2</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 55.1 70%</span>・<span>コール 30%</span> <span class="ev">EV +33.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 2%・中身のトリップス以上 <b>0%</b>・上のペア 64%・降りる境目 <b>75%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +260.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +291.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +33.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 28%・中身のトリップス以上 <b>23%</b>・上のペア 22%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 100%</span> <span class="ev">EV +111.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +168.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +26.4</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>31%</b>・上のペア 12%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 94.5 100%</span> <span class="ev">EV +54.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +154.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +14.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンK♥（オーバーカード）</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 45%・中身のトリップス以上 <b>6%</b>・上のペア 13%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 92%</span>・<span>レイズ 55.1 8%</span> <span class="ev">EV +83.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 98%</span>・<span>レイズ 55.1 2%</span> <span class="ev">EV +32.5</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 60%</span>・<span>チェック 40%</span> <span class="ev">EV +59.5</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 70%</span>・<span>チェック 30%</span> <span class="ev">EV +54.8</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 71%</span>・<span>チェック 29%</span> <span class="ev">EV +53.7</span></div>
+</div>
+</details>
+<details><summary>Q♠Q♦4♣　<span class="mut">14場面・<span class="fold">降りる場面 2</span></span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 64%・中身のトリップス以上 <b>19%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 34.1 64%</span>・<span>コール 36%</span> <span class="ev">EV +41.4</span></div>
+<div class="hand"><b>KK</b><span>レイズ 34.1 59%</span>・<span>コール 41%</span> <span class="ev">EV +37.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +105.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 66%・中身のトリップス以上 <b>28%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 66.9 91%</span>・<span>コール 9%</span> <span class="ev">EV +70.7</span></div>
+<div class="hand"><b>KK</b><span>レイズ 66.9 100%</span> <span class="ev">EV +65.1</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 54%・中身のトリップス以上 <b>30%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>コール 62%</span>・<span>レイズ 94.5 38%</span> <span class="ev">EV +45.8</span></div>
+<div class="hand"><b>KK</b><span>レイズ 94.5 55%</span>・<span>コール 45%</span> <span class="ev">EV +39.2</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +142.8</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット8.1</div>
+<div class="meta">相手がこの動きをする頻度 63%・中身のトリップス以上 <b>13%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 84%</span>・<span>レイズ 55.1 16%</span> <span class="ev">EV +53.1</span></div>
+<div class="hand"><b>KK</b><span>レイズ 55.1 98%</span>・<span>コール 2%</span> <span class="ev">EV +49.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +93.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンJ♥（つながるカード）</b>：自分ベット49.8→相手オールイン156.8</div>
+<div class="meta">相手がこの動きをする頻度 1%・中身のトリップス以上 <b>73%</b>・上のペア 0%・降りる境目 <b>74%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +92.2</span></div>
+<div class="hand"><b>KK</b><span>コール 99%</span>・<span class="fold">フォールド 1%</span> <span class="ev">EV +5.1</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンJ♥（つながるカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 32%・中身のトリップス以上 <b>44%</b>・上のペア 0%・降りる境目 <b>61%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +40.2</span></div>
+<div class="hand"><b>KK</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンJ♥（つながるカード）</b>：自分ベット11.3→相手レイズ60.8</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>42%</b>・上のペア 0%・降りる境目 <b>59%</b></div>
+<div class="hand"><b>AA</b><span>コール 50%</span>・<span>オールイン 171.9 50%</span> <span class="ev">EV +25.0</span></div>
+<div class="hand"><b>KK</b><span>コール 99%</span> <span class="ev">EV +25.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +174.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンJ♥（つながるカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 46%・中身のトリップス以上 <b>34%</b>・上のペア 0%・降りる境目 <b>56%</b></div>
+<div class="hand"><b>AA</b><span>コール 66%</span>・<span>レイズ 94.5 34%</span> <span class="ev">EV +28.8</span></div>
+<div class="hand"><b>KK</b><span>コール 81%</span>・<span>レイズ 94.5 19%</span> <span class="ev">EV +28.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +144.6</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンJ♥（つながるカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 26%・中身のトリップス以上 <b>28%</b>・上のペア 0%・降りる境目 <b>54%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +35.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 96%</span>・<span>レイズ 92.6 4%</span> <span class="ev">EV +124.8</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンA♥（オーバーカード）</b>：自分ベット17.4→相手レイズ66.9</div>
+<div class="meta">相手がこの動きをする頻度 14%・中身のトリップス以上 <b>49%</b>・上のペア 14%・降りる境目 <b>—</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +230.3</span></div>
+<div class="hand"><b>KK</b><span>コール 84%</span>・<span class="fold">フォールド 16%</span> <span class="ev">EV +1.5</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンA♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>39%</b>・上のペア 17%・降りる境目 <b>—</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +196.7</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +8.0</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row hot"><div class="sit"><span class="badge b-red">GTOも降りる</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンA♥（オーバーカード）</b>：自分ベット11.3→相手レイズ60.8</div>
+<div class="meta">相手がこの動きをする頻度 19%・中身のトリップス以上 <b>53%</b>・上のペア 5%・降りる境目 <b>—</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +196.7</span></div>
+<div class="hand"><b>KK</b><span>コール 83%</span>・<span class="fold">フォールド 17%</span> <span class="ev">EV +1.4</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +184.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット8.1→自分コール<br><b>ターンA♥（オーバーカード）</b>：自分チェック→相手ベット47</div>
+<div class="meta">相手がこの動きをする頻度 31%・中身のトリップス以上 <b>43%</b>・上のペア 7%・降りる境目 <b>—</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +175.4</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +6.0</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +154.2</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンA♥（オーバーカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 18%・中身のトリップス以上 <b>31%</b>・上のペア 14%・降りる境目 <b>—</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +147.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +8.6</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +122.6</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 60%</span>・<span>チェック 40%</span> <span class="ev">EV +43.4</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 64%</span>・<span>チェック 36%</span> <span class="ev">EV +39.3</span></div>
+<div class="hand"><b>QQ</b><span>チェック 100%</span> <span class="ev">EV +97.3</span></div>
+</div>
+</details>
+<details><summary>K♠K♦5♣　<span class="mut">12場面・降りる場面なし</span></summary>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット23.2</div>
+<div class="meta">相手がこの動きをする頻度 16%・中身のトリップス以上 <b>21%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 100%</span> <span class="ev">EV +45.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +110.3</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +42.9</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 67%・中身のトリップス以上 <b>22%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 66.9 59%</span>・<span>コール 41%</span> <span class="ev">EV +92.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +165.1</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 66.9 100%</span> <span class="ev">EV +97.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット23.2→自分コール<br><b>ターン2♥（関係ないカード）</b>：自分ベット17.4→相手レイズ66.9</div>
+<div class="meta">相手がこの動きをする頻度 38%・中身のトリップス以上 <b>43%</b>・上のペア 0%・降りる境目 <b>68%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 66%</span>・<span>コール 34%</span> <span class="ev">EV +61.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +210.4</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 98%</span>・<span>コール 2%</span> <span class="ev">EV +73.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット23.2→自分コール<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 50%・中身のトリップス以上 <b>36%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>コール 75%</span>・<span>オールイン 156.8 25%</span> <span class="ev">EV +51.8</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +171.7</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 98%</span>・<span>コール 2%</span> <span class="ev">EV +59.5</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン2♥（関係ないカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 21%・中身のトリップス以上 <b>24%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 90%</span>・<span>レイズ 92.6 10%</span> <span class="ev">EV +44.1</span></div>
+<div class="hand"><b>KK</b><span>コール 98%</span>・<span>レイズ 92.6 2%</span> <span class="ev">EV +117.5</span></div>
+<div class="hand"><b>QQ</b><span>コール 56%</span>・<span>レイズ 92.6 44%</span> <span class="ev">EV +46.1</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターン4♥（つながるカード）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 67%・中身のトリップス以上 <b>21%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 66.9 81%</span>・<span>コール 19%</span> <span class="ev">EV +94.3</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +163.1</span></div>
+<div class="hand"><b>QQ</b><span>レイズ 66.9 100%</span> <span class="ev">EV +99.0</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット23.2→自分コール<br><b>ターン4♥（つながるカード）</b>：自分ベット17.4→相手レイズ66.9</div>
+<div class="meta">相手がこの動きをする頻度 37%・中身のトリップス以上 <b>41%</b>・上のペア 0%・降りる境目 <b>68%</b></div>
+<div class="hand"><b>AA</b><span>オールイン 156.8 62%</span>・<span>コール 38%</span> <span class="ev">EV +65.9</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +208.3</span></div>
+<div class="hand"><b>QQ</b><span>オールイン 156.8 100%</span> <span class="ev">EV +78.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット23.2→自分コール<br><b>ターン4♥（つながるカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 48%・中身のトリップス以上 <b>34%</b>・上のペア 0%・降りる境目 <b>63%</b></div>
+<div class="hand"><b>AA</b><span>コール 74%</span>・<span>オールイン 156.8 26%</span> <span class="ev">EV +55.2</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +170.6</span></div>
+<div class="hand"><b>QQ</b><span class="mut">この手はここに来ない</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターン4♥（つながるカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 22%・中身のトリップス以上 <b>26%</b>・上のペア 0%・降りる境目 <b>57%</b></div>
+<div class="hand"><b>AA</b><span>コール 87%</span>・<span>レイズ 92.6 13%</span> <span class="ev">EV +40.8</span></div>
+<div class="hand"><b>KK</b><span>コール 88%</span>・<span>レイズ 92.6 12%</span> <span class="ev">EV +120.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 63%</span>・<span>レイズ 92.6 37%</span> <span class="ev">EV +42.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分ベット23.2→相手コール<br><b>ターンQ♥（オーバーカード）</b>：自分チェック→相手ベット17.4</div>
+<div class="meta">相手がこの動きをする頻度 60%・中身のトリップス以上 <b>22%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span>レイズ 66.9 100%</span> <span class="ev">EV +83.0</span></div>
+<div class="hand"><b>KK</b><span>レイズ 66.9 100%</span> <span class="ev">EV +165.1</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +158.7</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手ベット23.2→自分コール<br><b>ターンQ♥（オーバーカード）</b>：自分チェック→相手ベット49.8</div>
+<div class="meta">相手がこの動きをする頻度 40%・中身のトリップス以上 <b>40%</b>・上のペア 0%・降りる境目 <b>62%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 100%</span> <span class="ev">EV +176.8</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +168.3</span></div>
+</div>
+<div class="row"><div class="sit"><span class="badge b-grn">GTOは降りない</span><b>フロップ</b>：自分チェック→相手チェック<br><b>ターンQ♥（オーバーカード）</b>：自分チェック→相手ベット43.4</div>
+<div class="meta">相手がこの動きをする頻度 28%・中身のトリップス以上 <b>26%</b>・上のペア 0%・降りる境目 <b>55%</b></div>
+<div class="hand"><b>AA</b><span class="mut">この手はここに来ない</span></div>
+<div class="hand"><b>KK</b><span>コール 52%</span>・<span>レイズ 92.6 48%</span> <span class="ev">EV +128.9</span></div>
+<div class="hand"><b>QQ</b><span>コール 100%</span> <span class="ev">EV +135.2</span></div>
+</div>
+<div class="row"><div class="sit"><b>自分の打ち方（フロップ・相手が攻める前）</b></div>
+<div class="meta"><b>フロップ</b>：—</div>
+<div class="hand"><b>AA</b><span>ベット 23.2 100%</span> <span class="ev">EV +48.8</span></div>
+<div class="hand"><b>KK</b><span>ベット 23.2 100%</span> <span class="ev">EV +85.3</span></div>
+<div class="hand"><b>QQ</b><span>ベット 23.2 100%</span> <span class="ev">EV +47.3</span></div>
+</div>
+</details>
+</section>
+<p class="mut" style="font-size:12px;text-align:center">数字はGTO Wizardの解から自動集計。「トリップス以上」「降りる境目」は川まで回した勝率から計算（ターンのスートは手の種類ごとに均等と仮定）。</p></div></body></html>
